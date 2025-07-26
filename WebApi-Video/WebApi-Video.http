@@ -1,0 +1,86 @@
+﻿@WebApi_Video_HostAddress = http://localhost:5018
+
+###
+# 🔹 Listar todos os autores
+GET {{WebApi_Video_HostAddress}}/api/Autor/ListarAutores
+Accept: application/json
+
+###
+# 🔹 Buscar autor por ID
+GET {{WebApi_Video_HostAddress}}/api/Autor/BuscarAutorPorId/1
+Accept: application/json
+
+###
+# 🔹 Buscar livros por ID do autor
+GET {{WebApi_Video_HostAddress}}/api/Autor/BuscarLivroPorIdAutor/2
+Accept: application/json
+
+###
+# 🔹 Buscar autor com seus livros (NOVO)
+GET {{WebApi_Video_HostAddress}}/api/Autor/BuscarAutorComLivros/1
+Accept: application/json
+
+###
+# 🔹 Criar novo autor
+POST {{WebApi_Video_HostAddress}}/api/Autor/CriarAutor
+Content-Type: application/json
+
+{
+  "nome": "Autor Teste"
+}
+
+###
+# 🔹 Editar autor
+PUT {{WebApi_Video_HostAddress}}/api/Autor/EditarAutor
+Content-Type: application/json
+
+{
+  "id": 1,
+  "nome": "Autor Editado"
+}
+
+###
+# 🔹 Excluir autor
+DELETE {{WebApi_Video_HostAddress}}/api/Autor/ExcluirAutor?idAutor=1
+Accept: application/json
+
+###
+# 🔹 Listar todos os livros
+GET {{WebApi_Video_HostAddress}}/api/Livro/ListarLivros
+Accept: application/json
+
+###
+# 🔹 Buscar livro por ID
+GET {{WebApi_Video_HostAddress}}/api/Livro/BuscarLivroPorId/1
+Accept: application/json
+
+###
+# 🔹 Buscar autor por ID do livro
+GET {{WebApi_Video_HostAddress}}/api/Livro/BuscarAutorPorIdLivro/1
+Accept: application/json
+
+###
+# 🔹 Criar novo livro
+POST {{WebApi_Video_HostAddress}}/api/Livro/CriarLivro
+Content-Type: application/json
+
+{
+  "titulo": "Novo Livro",
+  "idAutor": 1
+}
+
+###
+# 🔹 Editar livro
+PUT {{WebApi_Video_HostAddress}}/api/Livro/EditarLivro
+Content-Type: application/json
+
+{
+  "id": 1,
+  "titulo": "Livro Editado",
+  "idAutor": 1
+}
+
+###
+# 🔹 Excluir livro
+DELETE {{WebApi_Video_HostAddress}}/api/Livro/ExcluirLivro?idLivro=1
+Accept: application/json
